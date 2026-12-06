@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #fbf9f4;
+  --bg-surface: #f2ede2;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --text-primary: #171513;
+  --text-secondary: #38342e;
+  --text-muted: #4c4740;
+  --border-hairline: #d6cebe;
+  --border-strong: #9c927f;
+  --accent-primary: #144d36;
+  --accent-primary-hover: #0e3a28;
+  --accent-contrast-text: #ffffff;
+  --accent-soft: #e6f0eb;
+  --accent-soft-text: #0f3d2a;
+  --paid-bg: #f5f2eb;
+  --paid-border: #b8ae99;
+  --paid-text: #2e2a24;
+  --warning-soft: #f6efe0;
+  --warning-text: #5e3e0b;
+  --focus-ring: #144d36;
+  --base-font-size: 20px;
+}
+
+html.font-scale-normal {
+  --base-font-size: 20px;
+}
+
+html.font-scale-large {
+  --base-font-size: 22px;
+}
+
+html.font-scale-xlarge {
+  --base-font-size: 24px;
+}
+
+html.high-contrast {
+  --bg-canvas: #090908;
+  --bg-surface: #151513;
+  --bg-card: #1b1b18;
+  --bg-elevated: #232320;
+  --text-primary: #ffffff;
+  --text-secondary: #f2f0e8;
+  --text-muted: #dedbd0;
+  --border-hairline: #7a776d;
+  --border-strong: #facc15;
+  --accent-primary: #facc15;
+  --accent-primary-hover: #fde047;
+  --accent-contrast-text: #090908;
+  --accent-soft: #2c2814;
+  --accent-soft-text: #fef08a;
+  --paid-bg: #22221f;
+  --paid-border: #d6d3c8;
+  --paid-text: #ffffff;
+  --warning-soft: #2a2414;
+  --warning-text: #fde047;
+  --focus-ring: #facc15;
+}
+
+html {
+  font-size: var(--base-font-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.font-myeongjo {
+  font-family: 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif;
+}
+
+.font-gothic {
+  font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+*:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

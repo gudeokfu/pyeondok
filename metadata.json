@@ -1,0 +1,6 @@
+{
+  "name": "편독",
+  "description": "큰글자책부터 전자책, 오디오북까지 한곳에서 비교하고 나에게 편안한 독서 방식을 찾는 한국어 독서 매체 통합 탐색 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
