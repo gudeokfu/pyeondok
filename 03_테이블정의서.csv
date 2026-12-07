@@ -1,0 +1,25 @@
+﻿테이블,논리명,물리명,자료형,길이,기본키 순서,외래키 참조,NULL 허용,기본값,제약 및 설명
+works,작품ID,work_id,INT,,1,,N,명시 없음,
+works,제목,title,VARCHAR,255,,,N,명시 없음,
+works,저자,author,VARCHAR,200,,,N,명시 없음,
+editions,판본ID,edition_id,INT,,1,,N,명시 없음,
+editions,작품ID,work_id,INT,,,works.work_id,N,명시 없음,
+editions,매체,format_code,VARCHAR,20,,,N,명시 없음,"큰글자책, 전자책, 오디오북"
+editions,권차,volume_label,VARCHAR,40,,,Y,명시 없음,단권은 NULL 가능
+editions,ISBN,isbn13,CHAR,13,,,Y,명시 없음,"UNIQUE, 미확인 시 NULL"
+providers,제공처ID,provider_id,INT,,1,,N,명시 없음,
+providers,제공처명,provider_name,VARCHAR,100,,,N,명시 없음,UNIQUE
+access_links,경로ID,link_id,INT,,1,,N,명시 없음,
+access_links,판본ID,edition_id,INT,,,editions.edition_id,N,명시 없음,
+access_links,제공처ID,provider_id,INT,,,providers.provider_id,N,명시 없음,
+access_links,이용방식,access_type,VARCHAR,40,,,N,명시 없음,
+access_links,이용주소,source_url,VARCHAR,1000,,,N,명시 없음,
+access_links,확인일,checked_on,DATE,,,,N,명시 없음,
+loan_stats,판본ID,edition_id,INT,,1,editions.edition_id,N,명시 없음,
+loan_stats,대출순위,loan_rank,INT,,,,N,명시 없음,
+loan_stats,대출횟수,loan_count,INT,,,,N,명시 없음,
+loan_stats,분류기호,class_no,VARCHAR,50,,,Y,명시 없음,
+loan_stats,분류명,class_nm,VARCHAR,255,,,Y,명시 없음,
+loan_stats,표지주소,cover_url,TEXT,,,,Y,명시 없음,누락 시 기본 아이콘
+loan_stats,집계시작일,start_date,DATE,,2,,N,명시 없음,
+loan_stats,집계종료일,end_date,DATE,,3,,N,명시 없음,
