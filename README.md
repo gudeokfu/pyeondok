@@ -1,20 +1,84 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 📖 편독 (Pyeondok)
 
-# Run and deploy your AI Studio app
+### 노안 및 저시력 이용자를 위한 독서 매체 통합 탐색 플랫폼
 
-This contains everything you need to run your app locally.
+- **과목**: 데이터베이스설계 기말 프로젝트
+- **소속**: 중앙대학교 문헌정보학과
+- **개발자**: 구도언
+- **웹사이트**: [편독 바로가기](https://pyeondok.ai.studio/)
 
-View your app in AI Studio: https://ai.studio/apps/e019a2ad-f690-4a20-8b91-9f5e3658d3ef
+---
 
-## Run Locally
+## 1. 프로젝트 소개
 
-**Prerequisites:**  Node.js
+편독은 작은 활자를 읽기 어려운 이용자가 동일 작품의 큰글자책, 전자책, 오디오북을 한곳에서 비교하고 자신에게 적합한 독서 매체와 이용처를 찾을 수 있도록 지원하는 웹서비스입니다.
 
+## 2. 주요 기능
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- 도서명 및 저자 통합 검색
+- 큰글자책·전자책·오디오북 비교
+- 도서관 회원 대출 우선 안내
+- 지역별 소장 도서관 검색
+- 글자 크기 및 고대비 모드 설정
+- 독서 환경 미리보기
+- 관심 도서 저장
+
+## 3. 개발 환경
+
+| 구분 | 사용 기술 |
+| --- | --- |
+| 데이터베이스 | TiDB Cloud |
+| 프론트엔드 | React, TypeScript |
+| 개발 환경 | Google AI Studio |
+| 외부 API | 도서관 정보나루 Open API |
+| 버전 관리 | GitHub |
+
+## 4. 데이터베이스 구성
+
+| 테이블 | 역할 | 데이터 수 |
+| --- | --- | --- |
+| works | 작품 정보 | 200 |
+| editions | 판본 정보 | 422 |
+| providers | 제공처 정보 | 18 |
+| access_links | 이용 경로 | 455 |
+| loan_stats | 대출 통계 | 214 |
+
+### 매체별 등록 현황
+
+| 독서 매체 | 작품 수 |
+| --- | --- |
+| 큰글자책 | 200 |
+| 전자책 | 148 |
+| 오디오북 | 58 |
+
+## 5. 데이터베이스 설계
+
+![ERD](04_ERD.png)
+
+### 시스템 구성도
+
+![System Architecture](05_flow.png)
+
+## 6. 데이터베이스 실행 방법
+
+1. 01_build.sql을 신규 테스트 환경에서 실행합니다.
+2. 02_queries.sql을 실행하여 조회 결과를 확인합니다.
+3. 03_테이블정의서.csv를 통해 테이블 구조를 확인합니다.
+
+## 7. 데이터 출처
+
+- [도서관 정보나루](https://data4library.kr/)
+- 공공 전자도서관
+- 전자책 및 오디오북 제공 플랫폼
+
+## 8. AI 활용 내역
+
+- ChatGPT: 데이터베이스 설계 보조, SQL 작성 및 오류 검토, 데이터 정리, 발표자료 작성
+- Google AI Studio: 웹사이트 구현 및 배포
+
+## 9. 향후 개선 방향
+
+- 전자책 및 오디오북 제공처 확대
+- 일반책과 큰글자책의 시각적 비교 기능 구현
+- 개인별 독서 환경 추천 기능 고도화
+- 모바일 애플리케이션 개발
